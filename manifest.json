@@ -1,0 +1,22 @@
+{
+    "name": "Impfausweis",
+    "short_name": "Impfausweis",
+    "description": "Ein digitaler, lokaler Impfausweis nach STIKO-Empfehlungen.",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#E8C872",
+    "theme_color": "#E8C872",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        }
+    ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Internationaler Impfausweis</title>
+
+    <!-- PWA Setup -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E8C872">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Google Fonts for handwriting and standard text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="ausweis-header">
+            <h1>Internationale Bescheinigungen über Impfungen</h1>
+            <p class="subtitle">und Impfbuch</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="dashboard-view">Status</button>
+            <button class="tab-btn" data-target="history-view">Impfbuch</button>
+            <button class="tab-btn" data-target="add-view">+ Eintragen</button>
+        </nav>
+
+        <!-- View 1: Dashboard (Status) -->
+        <main id="dashboard-view" class="view active">
+            <div class="status-banner" id="global-status">
+                <!-- Wird per JS gefüllt: "Alles aktuell" oder "Offene Impfungen vorhanden" -->
+                <div class="checking">Berechne STIKO-Status...</div>
+            </div>
+
+            <h2 class="section-title">Dein Impf-Status</h2>
+            <div id="status-list" class="status-list">
+                <!-- Status Cards per JS -->
+            </div>
+        </main>
+
+        <!-- View 2: Impfbuch (Tabelle / klassisches Design) -->
+        <main id="history-view" class="view">
+            <h2 class="section-title">Eingetragene Impfungen</h2>
+
+            <div class="table-scroll-container">
+                <table class="impf-table">
+                    <thead>
+                        <tr>
+                            <th class="col-date">Datum</th>
+                            <th class="col-vaccine">Handelsname und<br>Chargennummer</th>
+                            <!-- Krankheiten vertikal -->
+                            <th class="col-disease">
+                                <div class="vertical-text">Tetanus</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">Diphtherie</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">Pertussis</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">Poliomyelitis</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">FSME</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">Hep A / B</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">MMR</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">Pneumokokken</div>
+                            </th>
+                            <th class="col-disease">
+                                <div class="vertical-text">H. Zoster</div>
+                            </th>
+                            <th class="col-stamp">Unterschrift &<br>Stempel</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- Rows per JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="history-empty" class="empty-state hidden">
+                <p>Noch keine Impfungen eingetragen.</p>
+                <button class="btn-primary add-shortcut-btn">Erste Impfung eintragen</button>
+            </div>
+        </main>
+
+        <!-- View 3: Neue Impfung Eintragen -->
+        <main id="add-view" class="view">
+            <h2 class="section-title">Neue Impfung</h2>
+            <div class="form-card">
+                <form id="add-vaccine-form">
+
+                    <div class="form-group">
+                        <label for="vac-date">Datum der Impfung</label>
+                        <input type="date" id="vac-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vac-name">Handelsname / Impfstoff</label>
+                        <input type="text" id="vac-name" placeholder="z.B. Revaxis, Boostrix..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vac-batch">Chargennummer (Optional)</label>
+                        <input type="text" id="vac-batch" placeholder="z.B. A1234">
+                    </div>
+
+                    <div class="form-group categories-group">
+                        <label>Erfasste Krankheiten (Mehrfachauswahl möglich)</label>
+                        <div class="checkbox-grid" id="category-checkboxes">
+                            <!-- JS füllt dies aus VACCINE_CATEGORIES -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vac-notes">Notizen / Arzt (Optional)</label>
+                        <input type="text" id="vac-notes" placeholder="Dr. Mustermann">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Impfung eintragen</button>
+                </form>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/core.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(reg => {
+                    console.log('Service Worker registered', reg);
+                }).catch(err => {
+                    console.warn('Service Worker registration failed', err);
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
