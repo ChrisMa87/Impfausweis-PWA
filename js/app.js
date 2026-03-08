@@ -81,8 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('vac-date').valueAsDate = new Date();
         updateUI();
 
-        // Switch to history tab
-        document.querySelector('[data-target="history-view"]').click();
+        // Switch to history tab (Index 1)
+        switchTab(1, 'history-view');
     });
 
     // --- Main UI Updates (Dashboard & History) ---
