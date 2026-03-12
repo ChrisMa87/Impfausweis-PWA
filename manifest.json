@@ -2,7 +2,7 @@
     "name": "Impfausweis",
     "short_name": "Impfausweis",
     "description": "Ein digitaler, lokaler Impfausweis nach STIKO-Empfehlungen.",
-    "start_url": "/index.html",
+    "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#E8C872",
     "theme_color": "#E8C872",

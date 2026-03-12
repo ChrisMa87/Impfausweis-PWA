@@ -1,11 +1,31 @@
-const CACHE_NAME = 'impfausweis-v1';
+const CACHE_NAME = 'impfausweis-v2';
 const ASSETS_TO_CACHE = [
-    '/',
-    '/index.html',
-    '/css/styles.css',
-    '/js/core.js',
-    '/js/app.js',
-    '/manifest.json'
+    './',
+    './index.html',
+    './css/styles.css',
+    './css/fonts.css',
+    './js/core.js',
+    './js/app.js',
+    './manifest.json',
+    './fonts/font_0.woff2',
+    './fonts/font_1.woff2',
+    './fonts/font_10.woff2',
+    './fonts/font_11.woff2',
+    './fonts/font_12.woff2',
+    './fonts/font_13.woff2',
+    './fonts/font_14.woff2',
+    './fonts/font_15.woff2',
+    './fonts/font_16.woff2',
+    './fonts/font_17.woff2',
+    './fonts/font_18.woff2',
+    './fonts/font_2.woff2',
+    './fonts/font_3.woff2',
+    './fonts/font_4.woff2',
+    './fonts/font_5.woff2',
+    './fonts/font_6.woff2',
+    './fonts/font_7.woff2',
+    './fonts/font_8.woff2',
+    './fonts/font_9.woff2'
 ];
 
 // Install Event - Cache Assets

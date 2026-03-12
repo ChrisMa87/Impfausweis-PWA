@@ -13,28 +13,103 @@ document.addEventListener('DOMContentLoaded', () => {
     function init() {
         renderCheckboxes();
         setupTabs();
+        setupSwipeGestures();
         updateUI();
     }
 
-    // --- Tab Navigation ---
-    function setupTabs() {
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Remove active from all
-                tabBtns.forEach(b => b.classList.remove('active'));
-                views.forEach(v => v.classList.remove('active'));
+    // --- Tab Navigation & Animation ---
+    let currentTabIndex = 0;
+    let isAnimating = false;
 
-                // Add active to clicked
-                btn.classList.add('active');
+    function switchTab(newIndex, targetId) {
+        if (isAnimating || newIndex === currentTabIndex) return;
+
+        isAnimating = true;
+        const currentBtn = tabBtns[currentTabIndex];
+        const currentView = document.getElementById(currentBtn.getAttribute('data-target'));
+
+        const newBtn = tabBtns[newIndex];
+        const newView = document.getElementById(targetId);
+
+        // Bestimme Richtung der Animation (Wisch nach Links -> neuer Screen kommt von Rechts)
+        const slideDirection = newIndex > currentTabIndex ? 'right' : 'left';
+
+        // Remove active state from buttons immediately
+        tabBtns.forEach(b => b.classList.remove('active'));
+        newBtn.classList.add('active');
+
+        // Clean up any old animation classes
+        currentView.classList.remove('slide-in-right', 'slide-in-left', 'slide-out-right', 'slide-out-left');
+        newView.classList.remove('slide-in-right', 'slide-in-left', 'slide-out-right', 'slide-out-left');
+
+        // Apply slide animation classes
+        if (slideDirection === 'right') {
+            currentView.classList.add('slide-out-left');
+            newView.classList.add('slide-in-right', 'active');
+        } else {
+            currentView.classList.add('slide-out-right');
+            newView.classList.add('slide-in-left', 'active');
+        }
+
+        currentTabIndex = newIndex;
+
+        // Cleanup after animation completes (approx 300ms)
+        setTimeout(() => {
+            currentView.classList.remove('active', 'slide-out-left', 'slide-out-right');
+            newView.classList.remove('slide-in-right', 'slide-in-left');
+            isAnimating = false;
+        }, 300);
+    }
+
+    function setupTabs() {
+        tabBtns.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
                 const targetId = btn.getAttribute('data-target');
-                document.getElementById(targetId).classList.add('active');
+                switchTab(idx, targetId);
             });
         });
 
         // Add shortcut button in empty history state
         document.querySelector('.add-shortcut-btn').addEventListener('click', () => {
-            document.querySelector('[data-target="add-view"]').click();
+            switchTab(2, 'add-view'); // Index 2 is Add View
         });
+    }
+
+    // --- Swipe Gestures ---
+    function setupSwipeGestures() {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const swipeThreshold = 50; // Minimum pixel distance to be considered a swipe
+
+        const container = document.querySelector('.views-container') || document.body;
+
+        container.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        container.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, { passive: true });
+
+        function handleGesture() {
+            if (isAnimating) return;
+
+            // Swipe Left (Go to next tab)
+            if (touchStartX - touchEndX > swipeThreshold) {
+                if (currentTabIndex < tabBtns.length - 1) {
+                    const nextBtn = tabBtns[currentTabIndex + 1];
+                    switchTab(currentTabIndex + 1, nextBtn.getAttribute('data-target'));
+                }
+            }
+            // Swipe Right (Go to previous tab)
+            if (touchEndX - touchStartX > swipeThreshold) {
+                if (currentTabIndex > 0) {
+                    const prevBtn = tabBtns[currentTabIndex - 1];
+                    switchTab(currentTabIndex - 1, prevBtn.getAttribute('data-target'));
+                }
+            }
+        }
     }
 
     // --- Formulario (Add View) ---
@@ -230,12 +305,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             card.innerHTML = `
-                <div>
-                    <div class="cat-name">${cat}</div>
+                <div class="card-content">
+                    <div class="cat-header">
+                        <div class="cat-name">${cat}</div>
+                        <button class="info-btn" data-category="${cat}" aria-label="Info zu ${cat}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        </button>
+                    </div>
                     <div class="cat-info">${infoText}</div>
                 </div>
                 <div class="status-badge ${badgeClass}">${badgeText}</div>
             `;
+
+            // Setup click listener for the info button
+            const infoBtn = card.querySelector('.info-btn');
+            infoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openInfoModal(cat);
+            });
 
             listDiv.appendChild(card);
         });
@@ -253,6 +340,38 @@ document.addEventListener('DOMContentLoaded', () => {
             globalStatusBanner.classList.add('ok');
         }
     }
+
+    // --- Modal Logic ---
+    const modal = document.getElementById('info-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const modalClose = document.getElementById('modal-close');
+
+    function openInfoModal(category) {
+        const info = window.ImpfausweisApp.STIKO_INFO[category];
+        if (info) {
+            modalTitle.textContent = info.title;
+            modalText.textContent = info.text;
+        } else {
+            modalTitle.textContent = category;
+            modalText.textContent = "Keine STIKO-Informationen verfügbar.";
+        }
+
+        modal.classList.add('active');
+    }
+
+    function closeInfoModal() {
+        modal.classList.remove('active');
+    }
+
+    modalClose.addEventListener('click', closeInfoModal);
+
+    // Close on overlay click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeInfoModal();
+        }
+    });
 
     // Start App
     init();
