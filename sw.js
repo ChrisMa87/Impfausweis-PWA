@@ -1,4 +1,4 @@
-const CACHE_NAME = 'impfausweis-v2';
+const CACHE_NAME = 'impfausweis-v3';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
