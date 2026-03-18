@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="light" lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Neue Impfung hinzufügen</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "accent-yellow": "#F6D046",
+                        "background-light": "#F6D046",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom date input styling to match theme */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0);
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+            background-color: #F6D046;
+        }
+    </style>
+</head>
+
+<body class="bg-accent-yellow text-black min-h-screen">
+    <div
+        class="relative flex h-auto min-h-screen w-full max-w-md mx-auto flex-col bg-accent-yellow shadow-xl overflow-x-hidden">
+        <!-- Header -->
+        <div
+            class="flex items-center bg-accent-yellow p-4 pb-2 justify-between sticky top-0 z-10 border-b border-black/10">
+            <div class="text-black flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-black/5 cursor-pointer transition-colors"
+                onclick="window.history.back()">
+                <span class="material-symbols-outlined text-2xl">arrow_back</span>
+            </div>
+            <h2 class="text-black text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Neue Impfung
+            </h2>
+        </div>
+        <!-- Progress Indicator -->
+        <div class="flex w-full flex-row items-center justify-center gap-3 py-6">
+            <div class="h-2 w-8 rounded-full bg-black"></div>
+            <div class="h-2 w-2 rounded-full bg-black/20"></div>
+            <div class="h-2 w-2 rounded-full bg-black/20"></div>
+        </div>
+        <div class="px-6 flex flex-col gap-8 pb-32">
+            <!-- Step 1: Vaccine Choice -->
+            <section>
+                <div class="flex items-center gap-2 mb-4">
+                    <span
+                        class="flex items-center justify-center w-6 h-6 rounded-full bg-black text-accent-yellow text-xs font-bold">1</span>
+                    <h3 class="text-black text-xl font-bold leading-tight">Impfstoff wählen</h3>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button
+                        class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-white/40 border-2 border-black ring-offset-2 ring-offset-accent-yellow shadow-sm">
+                        <span class="material-symbols-outlined text-black">coronavirus</span>
+                        <p class="text-black text-sm font-semibold">COVID-19</p>
+                    </button>
+                    <button
+                        class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-black/5 border-2 border-transparent hover:border-black/30 transition-all">
+                        <span class="material-symbols-outlined text-black/60">air</span>
+                        <p class="text-black text-sm font-semibold">Grippe</p>
+                    </button>
+                    <button
+                        class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-black/5 border-2 border-transparent hover:border-black/30 transition-all">
+                        <span class="material-symbols-outlined text-black/60">bug_report</span>
+                        <p class="text-black text-sm font-semibold">FSME</p>
+                    </button>
+                    <button
+                        class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-black/5 border-2 border-transparent hover:border-black/30 transition-all">
+                        <span class="material-symbols-outlined text-black/60">medical_services</span>
+                        <p class="text-black text-sm font-semibold">Tetanus</p>
+                    </button>
+                    <button
+                        class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-black/5 border-2 border-transparent hover:border-black/30 transition-all col-span-2">
+                        <p class="text-black text-sm font-semibold">Andere Impfung...</p>
+                    </button>
+                </div>
+            </section>
+            <!-- Step 2: Date Selection -->
+            <section>
+                <div class="flex items-center gap-2 mb-4">
+                    <span
+                        class="flex items-center justify-center w-6 h-6 rounded-full bg-black/10 text-black/60 text-xs font-bold">2</span>
+                    <h3 class="text-black text-xl font-bold leading-tight">Datum der Impfung</h3>
+                </div>
+                <div class="relative">
+                    <input
+                        class="w-full p-4 bg-black/5 border-none rounded-xl text-black focus:ring-2 focus:ring-black appearance-none outline-none"
+                        type="date" value="" />
+                    <span
+                        class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-black/40 pointer-events-none">calendar_today</span>
+                </div>
+            </section>
+            <!-- Step 3: QR / Batch Code -->
+            <section>
+                <div class="flex items-center gap-2 mb-4">
+                    <span
+                        class="flex items-center justify-center w-6 h-6 rounded-full bg-black/10 text-black/60 text-xs font-bold">3</span>
+                    <h3 class="text-black text-xl font-bold leading-tight">Chargennummer</h3>
+                </div>
+                <!-- Scan Button -->
+                <button
+                    class="w-full flex items-center justify-center gap-3 p-6 mb-6 border-2 border-dashed border-black/30 rounded-2xl bg-black/5 hover:bg-black/10 transition-colors">
+                    <span class="material-symbols-outlined text-black text-3xl">qr_code_scanner</span>
+                    <div class="text-left">
+                        <p class="text-black font-bold">QR-Code scannen</p>
+                        <p class="text-black/60 text-xs">Aufkleber im Impfpass scannen</p>
+                    </div>
+                </button>
+                <div class="relative flex items-center mb-6">
+                    <div class="flex-grow border-t border-black/10"></div>
+                    <span class="flex-shrink mx-4 text-black/40 text-xs uppercase tracking-widest font-bold">Oder
+                        manuell</span>
+                    <div class="flex-grow border-t border-black/10"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-semibold text-black/60 uppercase px-1">Chargennummer
+                            (Batch-Nr.)</label>
+                        <input
+                            class="w-full p-4 bg-black/5 border-none rounded-xl text-black focus:ring-2 focus:ring-black outline-none"
+                            placeholder="z.B. AB1234" type="text" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-semibold text-black/60 uppercase px-1">Hersteller (Optional)</label>
+                        <input
+                            class="w-full p-4 bg-black/5 border-none rounded-xl text-black focus:ring-2 focus:ring-black outline-none"
+                            placeholder="z.B. BioNTech/Pfizer" type="text" />
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Sticky Footer Action -->
+        <div
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md p-6 bg-accent-yellow border-t border-black/10 z-20">
+            <button
+                class="w-full py-4 bg-black text-accent-yellow font-bold rounded-xl shadow-lg shadow-black/20 hover:brightness-110 active:scale-[0.98] transition-all"
+                onclick="window.location.href='pass.html'">
+                Impfung speichern
+            </button>
+        </div>
+    </div>
+    <script>
+        // Set today's date as default
+        document.querySelector('input[type="date"]').valueAsDate = new Date();
+    </script>
+    <script src="js/store.js"></script>
+    <script src="js/stiko.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

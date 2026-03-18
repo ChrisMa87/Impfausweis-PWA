@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html class="light" lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Digitaler Impfpass</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "brand-yellow": "#F6D046",
+                        "background-light": "#F6D046",
+                        "background-dark": "#F6D046",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+            background-color: #F6D046;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-brand-yellow text-black min-h-screen">
+    <div class="max-w-md mx-auto bg-brand-yellow min-h-screen flex flex-col relative shadow-xl">
+        <!-- Top Navigation Bar -->
+        <header class="sticky top-0 z-10 bg-brand-yellow/90 backdrop-blur-md border-b border-black/10">
+            <div class="flex items-center p-4 justify-between">
+                <div class="text-black flex size-10 items-center justify-center rounded-full hover:bg-black/5 transition-colors cursor-pointer"
+                    onclick="window.history.back()">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </div>
+                <h1 class="text-lg font-bold tracking-tight flex-1 text-center">Impfpass</h1>
+                <div class="flex w-10 items-center justify-end">
+                    <button class="text-black hover:opacity-70 transition-colors">
+                        <span class="material-symbols-outlined">more_vert</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Search Bar -->
+            <div class="px-4 pb-4">
+                <label class="relative flex items-center w-full">
+                    <span class="material-symbols-outlined absolute left-3 text-black/40">search</span>
+                    <input
+                        class="w-full h-11 pl-10 pr-4 rounded-xl border-none bg-black/5 focus:ring-2 focus:ring-black/20 text-sm placeholder:text-black/50 text-black outline-none"
+                        placeholder="Nach Impfungen suchen..." type="text" />
+                </label>
+            </div>
+            <!-- Filter Chips -->
+            <div class="flex gap-2 px-4 pb-4 overflow-x-auto no-scrollbar">
+                <button
+                    class="flex h-8 shrink-0 items-center justify-center px-4 rounded-full bg-black text-white text-xs font-bold">
+                    Alle
+                </button>
+                <button
+                    class="flex h-8 shrink-0 items-center justify-center px-4 rounded-full bg-black/5 text-black text-xs font-medium border border-transparent hover:border-black/30">
+                    Standard
+                </button>
+                <button
+                    class="flex h-8 shrink-0 items-center justify-center px-4 rounded-full bg-black/5 text-black text-xs font-medium border border-transparent hover:border-black/30">
+                    Reise
+                </button>
+                <button
+                    class="flex h-8 shrink-0 items-center justify-center px-4 rounded-full bg-black/5 text-black text-xs font-medium border border-transparent hover:border-black/30">
+                    Saisonal
+                </button>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 pb-28">
+            <!-- Category: Standardimpfungen -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-black/60">Standardimpfungen</h3>
+                    <span class="text-[10px] bg-black text-white px-2 py-0.5 rounded-full font-bold">AKTUELL</span>
+                </div>
+                <div class="space-y-3">
+                    <!-- Vaccine Card 1 -->
+                    <div
+                        class="bg-white/40 backdrop-blur-sm border border-black/10 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-black text-brand-yellow p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-2xl">vaccines</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-bold text-black">Tetanus / Diphtherie</h4>
+                                    <span class="text-xs font-medium text-black/60">12. Aug 2023</span>
+                                </div>
+                                <p class="text-xs text-black/60 mt-1">Boostrix Polio</p>
+                                <div class="mt-3 pt-3 border-t border-black/10 flex justify-between items-center">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] text-black/40 font-medium">CHARGE:</span>
+                                        <span class="text-[11px] font-mono font-bold text-black">#AC88291B</span>
+                                    </div>
+                                    <button
+                                        class="text-black text-xs font-bold flex items-center gap-1 hover:underline">
+                                        Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Vaccine Card 2 -->
+                    <div
+                        class="bg-white/40 backdrop-blur-sm border border-black/10 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-black text-brand-yellow p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-2xl">coronavirus</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-bold text-black">COVID-19</h4>
+                                    <span class="text-xs font-medium text-black/60">05. Jan 2023</span>
+                                </div>
+                                <p class="text-xs text-black/60 mt-1">Comirnaty (BioNTech)</p>
+                                <div class="mt-3 pt-3 border-t border-black/10 flex justify-between items-center">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] text-black/40 font-medium">CHARGE:</span>
+                                        <span class="text-[11px] font-mono font-bold text-black">#BNT162B2</span>
+                                    </div>
+                                    <button
+                                        class="text-black text-xs font-bold flex items-center gap-1 hover:underline">
+                                        Zertifikat <span class="material-symbols-outlined text-sm">qr_code_2</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Category: Saisonal -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-black/60">Saisonal</h3>
+                </div>
+                <div class="space-y-3">
+                    <!-- Vaccine Card 3 -->
+                    <div class="bg-black/5 backdrop-blur-sm border border-black/5 rounded-xl p-4 shadow-sm opacity-80">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-black/10 text-black/60 p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-2xl">medical_services</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-bold text-black">Influenza (Grippe)</h4>
+                                    <span class="text-xs font-medium text-black/60">20. Okt 2022</span>
+                                </div>
+                                <p class="text-xs text-black/60 mt-1">Vaxigrip Tetra</p>
+                                <div class="mt-3 pt-3 border-t border-black/10 flex justify-between items-center">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] text-black/40 font-medium">CHARGE:</span>
+                                        <span class="text-[11px] font-mono font-bold text-black">#FLU-22-99</span>
+                                    </div>
+                                    <span
+                                        class="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded font-bold border border-red-200">ABGELAUFEN</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Add Button -->
+            <div class="pt-4">
+                <button
+                    class="w-full flex items-center justify-center gap-2 bg-black text-white font-bold py-4 rounded-xl border-2 border-transparent hover:opacity-90 transition-all shadow-lg active:scale-[0.98]"
+                    onclick="window.location.href='add.html'">
+                    <span class="material-symbols-outlined text-brand-yellow">add_circle</span>
+                    Impfung hinzufügen
+                </button>
+            </div>
+        </main>
+        <!-- Bottom Navigation Bar -->
+        <nav
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md flex border-t border-black/10 bg-brand-yellow/90 backdrop-blur-md px-4 pb-6 pt-3 z-20">
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Home</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black" href="pass.html">
+                <span class="material-symbols-outlined fill-icon">book</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Pass</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="termine.html">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Termine</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="profil.html">
+                <span class="material-symbols-outlined">person</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Profil</p>
+            </a>
+        </nav>
+    </div>
+    <script src="js/store.js"></script>
+    <script src="js/stiko.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

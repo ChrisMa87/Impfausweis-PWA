@@ -2,180 +2,183 @@
 <html lang="de">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Internationaler Impfausweis</title>
-
-    <!-- PWA Setup -->
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Impfausweis - Home</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#E8C872">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
-
-    <link rel="stylesheet" href="css/styles.css">
-
-    <!-- Local Fonts -->
-    <link rel="stylesheet" href="css/fonts.css">
-</head>
-
-<body>
-
-    <div class="app-container">
-
-        <!-- Header -->
-        <header class="ausweis-header">
-            <h1>Internationale Bescheinigungen über Impfungen</h1>
-            <p class="subtitle">und Impfbuch</p>
-        </header>
-
-        <!-- Navigation Tabs -->
-        <nav class="tabs">
-            <button class="tab-btn active" data-target="dashboard-view" data-index="0">Status</button>
-            <button class="tab-btn" data-target="history-view" data-index="1">Impfbuch</button>
-            <button class="tab-btn" data-target="add-view" data-index="2">+ Eintragen</button>
-        </nav>
-
-        <div class="views-container">
-            <!-- View 1: Dashboard (Status) -->
-            <main id="dashboard-view" class="view active">
-                <div class="status-banner" id="global-status">
-                    <!-- Wird per JS gefüllt: "Alles aktuell" oder "Offene Impfungen vorhanden" -->
-                    <div class="checking">Berechne STIKO-Status...</div>
-                </div>
-
-                <h2 class="section-title">Dein Impf-Status</h2>
-                <div id="status-list" class="status-list">
-                    <!-- Status Cards per JS -->
-                </div>
-            </main>
-
-            <!-- View 2: Impfbuch (Tabelle / klassisches Design) -->
-            <main id="history-view" class="view">
-                <h2 class="section-title">Eingetragene Impfungen</h2>
-
-                <div class="table-scroll-container">
-                    <table class="impf-table">
-                        <thead>
-                            <tr>
-                                <th class="col-date">Datum</th>
-                                <th class="col-vaccine">Handelsname und<br>Chargennummer</th>
-                                <!-- Krankheiten vertikal -->
-                                <th class="col-disease">
-                                    <div class="vertical-text">Tetanus</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">Diphtherie</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">Pertussis</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">Poliomyelitis</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">FSME</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">Hep A / B</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">MMR</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">Pneumokokken</div>
-                                </th>
-                                <th class="col-disease">
-                                    <div class="vertical-text">H. Zoster</div>
-                                </th>
-                                <th class="col-stamp">Unterschrift &<br>Stempel</th>
-                            </tr>
-                        </thead>
-                        <tbody id="history-tbody">
-                            <!-- Rows per JS -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <div id="history-empty" class="empty-state hidden">
-                    <p>Noch keine Impfungen eingetragen.</p>
-                    <button class="btn-primary add-shortcut-btn">Erste Impfung eintragen</button>
-                </div>
-            </main>
-
-            <!-- View 3: Neue Impfung Eintragen -->
-            <main id="add-view" class="view">
-                <h2 class="section-title">Neue Impfung</h2>
-                <div class="form-card">
-                    <form id="add-vaccine-form">
-
-                        <div class="form-group">
-                            <label for="vac-date">Datum der Impfung</label>
-                            <input type="date" id="vac-date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="vac-name">Handelsname / Impfstoff</label>
-                            <input type="text" id="vac-name" placeholder="z.B. Revaxis, Boostrix..." required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="vac-batch">Chargennummer (Optional)</label>
-                            <input type="text" id="vac-batch" placeholder="z.B. A1234">
-                        </div>
-
-                        <div class="form-group categories-group">
-                            <label>Erfasste Krankheiten (Mehrfachauswahl möglich)</label>
-                            <div class="checkbox-grid" id="category-checkboxes">
-                                <!-- JS füllt dies aus VACCINE_CATEGORIES -->
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="vac-notes">Notizen / Arzt (Optional)</label>
-                            <input type="text" id="vac-notes" placeholder="Dr. Mustermann">
-                        </div>
-
-                        <button type="submit" class="btn-primary">Impfung eintragen</button>
-                    </form>
-                </div>
-            </main>
-
-        </div> <!-- End views-container -->
-
-    </div>
-
-    <!-- Info Modal -->
-    <div id="info-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-title">Impfung Info</h3>
-                <button id="modal-close" class="modal-close-btn" aria-label="Schließen">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p id="modal-text">Informationen werden geladen...</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="js/core.js"></script>
-    <script src="js/app.js"></script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').then(reg => {
-                    console.log('Service Worker registered', reg);
-                }).catch(err => {
-                    console.warn('Service Worker registration failed', err);
-                });
-            });
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "brand-yellow": "#F6D046",
+                        "background-light": "#F6D046",
+                        "background-dark": "#F6D046",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
         }
     </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-brand-yellow text-black min-h-screen">
+    <div
+        class="relative flex h-auto min-h-screen w-full max-w-md mx-auto flex-col bg-brand-yellow shadow-xl overflow-x-hidden">
+        <!-- Header Section -->
+        <header class="flex items-center bg-brand-yellow p-4 pb-2 justify-between sticky top-0 z-10">
+            <div class="flex size-10 shrink-0 items-center cursor-pointer" onclick="window.location.href='profil.html'">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-black/10"
+                    data-alt="Profile picture"
+                    style='background-image: url("https://ui-avatars.com/api/?name=Max+Mustermann&background=0D8ABC&color=fff")'>
+                </div>
+            </div>
+            <div class="flex-1 px-3">
+                <p class="text-black/60 text-xs font-medium">Guten Tag,</p>
+                <h2 class="text-black text-lg font-bold leading-tight tracking-tight">Max Mustermann</h2>
+            </div>
+            <div class="flex gap-2">
+                <button class="flex size-10 items-center justify-center rounded-full bg-black/5 text-black">
+                    <span class="material-symbols-outlined text-[24px]">notifications</span>
+                </button>
+            </div>
+        </header>
+        <main class="flex-1">
+            <!-- Main Status Card -->
+            <div class="p-4">
+                <div class="relative overflow-hidden flex flex-col items-center justify-center rounded-xl p-6 bg-black text-brand-yellow shadow-lg cursor-pointer"
+                    onclick="window.location.href='pass.html'">
+                    <div class="absolute -right-4 -top-4 opacity-10">
+                        <span class="material-symbols-outlined text-[120px]">verified_user</span>
+                    </div>
+                    <div class="bg-brand-yellow/10 p-3 rounded-full mb-4">
+                        <span class="material-symbols-outlined text-[48px] fill-icon">check_circle</span>
+                    </div>
+                    <p class="text-sm font-medium opacity-90 uppercase tracking-widest">Aktueller Status</p>
+                    <h3 class="text-2xl font-bold mt-1">Vollständig geschützt</h3>
+                    <p class="text-xs mt-4 bg-brand-yellow/10 px-3 py-1 rounded-full backdrop-blur-sm">Gültig bis: 12.
+                        Dez 2024</p>
+                </div>
+            </div>
+            <!-- Quick Access Grid -->
+            <div class="grid grid-cols-2 gap-4 px-4 pb-4">
+                <button
+                    class="flex flex-col items-center justify-center p-4 bg-white/40 rounded-xl border border-black/5 transition-all hover:bg-white/60">
+                    <span class="material-symbols-outlined text-black text-[32px] mb-2">qr_code_scanner</span>
+                    <span class="text-sm font-semibold text-black">QR-Code</span>
+                </button>
+                <button
+                    class="flex flex-col items-center justify-center p-4 bg-black rounded-xl shadow-md shadow-black/20 transition-all hover:opacity-90"
+                    onclick="window.location.href='pass.html'">
+                    <span class="material-symbols-outlined text-brand-yellow text-[32px] mb-2">badge</span>
+                    <span class="text-sm font-semibold text-brand-yellow">Impfpass</span>
+                </button>
+            </div>
+            <!-- Upcoming Appointment -->
+            <div class="px-4 pb-4 cursor-pointer" onclick="window.location.href='termine.html'">
+                <div
+                    class="bg-black/5 border border-black/5 rounded-xl p-4 flex items-center gap-4 hover:bg-black/10 transition-colors">
+                    <div
+                        class="flex flex-col items-center justify-center bg-black min-w-[60px] h-[60px] rounded-lg shadow-sm">
+                        <span class="text-brand-yellow text-xs font-bold uppercase">Juni</span>
+                        <span class="text-brand-yellow text-xl font-black">15</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-semibold text-black/60 uppercase">Nächster Termin</p>
+                        <h4 class="text-black font-bold">Auffrischungsimpfung</h4>
+                        <p class="text-black/70 text-sm">Hausarztpraxis Dr. Schmidt</p>
+                    </div>
+                    <button class="text-black/40">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Recent Activity -->
+            <div class="px-4 pb-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-black font-bold">Letzte Aktivitäten</h3>
+                    <button class="text-black text-sm font-semibold underline underline-offset-4">Alle anzeigen</button>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-4 p-3 bg-white/20 rounded-lg border-b border-black/5">
+                        <div class="size-10 rounded-full bg-black flex items-center justify-center text-brand-yellow">
+                            <span class="material-symbols-outlined text-[20px]">vaccines</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Grippeschutzimpfung</p>
+                            <p class="text-xs text-black/60">Erhalten am 10. Nov 2023</p>
+                        </div>
+                        <span class="text-xs font-medium text-black/40">Vor 6 Mon.</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-white/20 rounded-lg border-b border-black/5">
+                        <div class="size-10 rounded-full bg-black/10 flex items-center justify-center text-black">
+                            <span class="material-symbols-outlined text-[20px]">description</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Zertifikat exportiert</p>
+                            <p class="text-xs text-black/60">Digitaler Impfpass als PDF</p>
+                        </div>
+                        <span class="text-xs font-medium text-black/40">Gestern</span>
+                    </div>
+                </div>
+            </div>
+            <div class="h-24"></div>
+        </main>
+        <!-- Bottom Navigation Bar -->
+        <nav
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md flex border-t border-black/10 bg-brand-yellow/90 backdrop-blur-md px-4 pb-6 pt-3 z-20">
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black" href="index.html">
+                <span class="material-symbols-outlined fill-icon">home</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Home</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="pass.html">
+                <span class="material-symbols-outlined">book</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Pass</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="termine.html">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Termine</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="profil.html">
+                <span class="material-symbols-outlined">person</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Profil</p>
+            </a>
+        </nav>
+    </div>
+    <script src="js/store.js"></script>
+    <script src="js/stiko.js"></script>
+    <script src="js/app.js"></script>
 </body>
 
 </html>

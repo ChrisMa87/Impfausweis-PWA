@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html class="light" lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Profil & Einstellungen</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="js/xlsx.full.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "brand-yellow": "#F6D046",
+                        "background-light": "#F6D046",
+                        "background-dark": "#F6D046",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+            background-color: #F6D046;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-brand-yellow text-black min-h-screen">
+    <div class="max-w-md mx-auto bg-brand-yellow min-h-screen flex flex-col relative shadow-xl">
+        <!-- Top Navigation Bar -->
+        <header class="sticky top-0 z-10 bg-brand-yellow/90 backdrop-blur-md border-b border-black/10">
+            <div class="flex items-center p-4 justify-between">
+                <div class="text-black flex size-10 items-center justify-center rounded-full hover:bg-black/5 transition-colors cursor-pointer"
+                    onclick="window.history.back()">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </div>
+                <h1 class="text-lg font-bold tracking-tight flex-1 text-center pr-10">Mein Profil</h1>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 pb-28">
+
+            <!-- Profile Header -->
+            <div class="flex flex-col items-center py-4">
+                <div class="relative">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-4 border-black/10 shadow-sm"
+                        data-alt="Profile picture"
+                        style='background-image: url("https://ui-avatars.com/api/?name=Max+Mustermann&background=0D8ABC&color=fff&size=200")'>
+                    </div>
+                    <button
+                        class="absolute bottom-0 right-0 bg-black text-white p-1.5 rounded-full shadow-md border-2 border-brand-yellow">
+                        <span class="material-symbols-outlined text-[16px]">edit</span>
+                    </button>
+                </div>
+                <h2 class="text-2xl font-bold mt-4">Max Mustermann</h2>
+                <p class="text-black/60 text-sm">Geb. 15.04.1985</p>
+            </div>
+
+            <!-- Personal Data -->
+            <section>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-black/60 mb-3 px-1">Persönliche Daten</h3>
+                <div class="bg-white/40 backdrop-blur-sm border border-black/10 rounded-xl overflow-hidden shadow-sm">
+                    <div
+                        class="flex items-center justify-between p-4 border-b border-black/5 hover:bg-white/50 transition-colors cursor-pointer">
+                        <div>
+                            <p class="text-xs text-black/60 font-semibold uppercase">Geschlecht</p>
+                            <p class="font-medium text-black mt-0.5">Männlich</p>
+                        </div>
+                        <span class="material-symbols-outlined text-black/40">chevron_right</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-4 border-b border-black/5 hover:bg-white/50 transition-colors cursor-pointer">
+                        <div>
+                            <p class="text-xs text-black/60 font-semibold uppercase">Versichertennummer</p>
+                            <p class="font-medium text-black mt-0.5 font-mono">A123456789</p>
+                        </div>
+                        <span class="material-symbols-outlined text-black/40">chevron_right</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-4 hover:bg-white/50 transition-colors cursor-pointer">
+                        <div>
+                            <p class="text-xs text-black/60 font-semibold uppercase">Hausarzt</p>
+                            <p class="font-medium text-black mt-0.5">Dr. med. Schmidt</p>
+                        </div>
+                        <span class="material-symbols-outlined text-black/40">chevron_right</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Management & Export -->
+            <section>
+                <h3 class="text-sm font-bold uppercase tracking-wider text-black/60 mb-3 px-1">Daten & Freigabe</h3>
+                <div class="space-y-3">
+                    <input type="file" id="excel-import-input" accept=".xlsx, .xls, .csv" class="hidden">
+                    <button id="excel-import-btn"
+                        class="w-full bg-black text-brand-yellow p-4 rounded-xl flex items-center justify-between shadow-md active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined">upload_file</span>
+                            <span class="font-bold text-sm">Impfungen aus Excel importieren</span>
+                        </div>
+                    </button>
+                    <button
+                        class="w-full bg-white/40 border border-black/10 text-black p-4 rounded-xl flex items-center justify-between shadow-sm hover:bg-white/60 active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined">restore</span>
+                            <span class="font-bold text-sm">Daten sichern / wiederherstellen</span>
+                        </div>
+                        <span class="material-symbols-outlined text-black/40">chevron_right</span>
+                    </button>
+                </div>
+                <p class="text-xs text-black/50 text-center mt-4 px-4 leading-relaxed">
+                    Ihre Daten werden <strong class="text-black">ausschließlich lokal</strong> auf diesem Gerät
+                    gespeichert und verarbeitet.
+                </p>
+            </section>
+
+        </main>
+        <!-- Bottom Navigation Bar -->
+        <nav
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md flex border-t border-black/10 bg-brand-yellow/90 backdrop-blur-md px-4 pb-6 pt-3 z-20">
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Home</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="pass.html">
+                <span class="material-symbols-outlined">book</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Pass</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black/40 hover:text-black transition-colors"
+                href="termine.html">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Termine</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center gap-1 text-black" href="profil.html">
+                <span class="material-symbols-outlined fill-icon">person</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Profil</p>
+            </a>
+        </nav>
+    </div>
+    <script src="js/store.js"></script>
+    <script src="js/stiko.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
